@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "//pretest": "This package's request and response types are aliases into @zizalend/types, so the types package has to be generated and built before anything resolves them. CI does this explicitly; doing it here as well is what makes `npm test` work in a fresh clone.",
     "pretest": "npm run build --prefix ../types",
     "//test": "jest is installed at the workspace root rather than in this package, so the test scripts reach up one level. `node_modules/jest/bin/jest.js` resolved to nothing from here, which made `npm test` in this package fail with a bare module-not-found.",
@@ -27,8 +27,8 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11",
+    "jest": "^30.5.1",
+    "ts-jest": "^29.4.12",
     "typescript": "^5.9.3"
   },
   "files": [
